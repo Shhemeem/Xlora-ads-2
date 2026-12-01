@@ -9,137 +9,242 @@
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="assets/images/favicon.ico" type="image/gif" />
+    <link rel="stylesheet" href="assets/css/site-nav.css">
     <style>
-        :root { --bg-dark: #030305; --primary: #ff1f1f; --text-main: #ffffff; --text-muted: #888899; --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --border: rgba(255, 255, 255, 0.08); --easing: cubic-bezier(0.23, 1, 0.32, 1); }
-        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        :root { --bg-dark: #030305; --primary: #ff1f1f; --accent: #4b5ef1; --text-main: #ffffff; --text-muted: #888899; --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --border: rgba(255, 255, 255, 0.08); --easing: cubic-bezier(0.23, 1, 0.32, 1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { background-color: var(--bg-dark); color: var(--text-main); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
-        
-        .cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; z-index: 9999; pointer-events: none; }
-        .cursor-dot { width: 8px; height: 8px; background-color: var(--primary); }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); transition: width 0.2s, height 0.2s; }
-        body:hover .cursor-outline { opacity: 1; }
+        a { color: inherit; text-decoration: none; }
+
         .spotlight { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(255, 31, 31, 0.15), transparent 40%); z-index: 1; }
         .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.05; background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAA5OTkAAABMTExERERmZmYzMzMzMzM2dOTMAAAAB3RSTlMABVDV7uPj6d1tFgAAABRJREFUeF5jYBgFoyEwGgKjITCaAAAEOAABK4QYgAAAAABJRU5ErkJggg=='); }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-        .section-padding { padding: 120px 0; }
-        .display-text { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -2px; }
-        
-        header { position: fixed; top: 0; width: 100%; padding: 24px 0; z-index: 100; mix-blend-mode: difference; }
-        nav { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { max-height: 50px; width: auto; }
-        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: #fff; opacity: 0.7; text-decoration: none; margin-left: 30px; }
-        .nav-links a:hover { opacity: 1; color: var(--primary); }
-        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; z-index: 101; color: white; }
-        footer { border-top: 1px solid var(--border); padding: 80px 0 30px; margin-top: 100px; }
+        .section-padding { padding: 100px 0; }
+        .display-text { font-family: var(--font-display); font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -2px; }
 
-        .service-hero { padding: 180px 0 100px; position: relative; overflow: hidden; }
-        .video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.2; z-index: -1; background: url('assets/images/head 1.png') no-repeat center/cover; } /* Placeholder for actual video */
-        
-        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; margin-top: 80px; }
-        .video-card { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; background: #111; group: ; }
-        .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: rgba(255,255,255,0.2); backdrop-filter: blur(5px); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.3s; }
-        .video-card:hover .play-btn { background: var(--primary); transform: translate(-50%, -50%) scale(1.1); }
-        .video-title { position: absolute; bottom: 20px; left: 20px; font-family: var(--font-display); font-size: 1.5rem; text-shadow: 0 2px 10px black; }
+        .service-hero { padding: 165px 0 90px; position: relative; overflow: hidden; }
+        .video-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0.18; z-index: 0; background: url('assets/images/head 1.png') no-repeat center/cover; filter: blur(2px); }
 
-        .reveal-up { opacity: 0; transform: translateY(30px); transition: all 0.8s var(--easing); }
-        .reveal-up.active { opacity: 1; transform: translateY(0); }
-        
+        .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 28px; margin-top: 60px; }
+        .video-card { position: relative; border-radius: 20px; overflow: hidden; aspect-ratio: 16/9; background: linear-gradient(135deg, #14141c, #0a0a0f); border: 1px solid var(--border); transition: transform 0.4s var(--easing), border-color 0.4s ease; }
+        .video-card:hover { transform: translateY(-8px); border-color: rgba(255,31,31,0.45); }
+        .video-card img { width: 100%; height: 100%; object-fit: cover; opacity: 0.65; transition: transform 0.7s var(--easing), opacity 0.4s ease; }
+        .video-card:hover img { transform: scale(1.07); opacity: 0.85; }
+        .play-btn { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; background: rgba(255,255,255,0.16); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.25); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: 0.35s var(--easing); z-index: 2; }
+        .play-btn::after { content: ''; position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; border-radius: 50%; border: 1px solid var(--primary); opacity: 0; pointer-events: none; }
+        .video-card:hover .play-btn { background: var(--primary); border-color: var(--primary); transform: translate(-50%, -50%) scale(1.12); box-shadow: 0 0 30px rgba(255, 31, 31, 0.5); }
+        .video-card:hover .play-btn::after { animation: pulseRing 1.4s ease-out infinite; }
+        .video-title { position: absolute; bottom: 20px; left: 24px; font-family: var(--font-display); font-size: 1.5rem; text-shadow: 0 2px 12px rgba(0,0,0,0.9); z-index: 2; }
+
         @media (max-width: 768px) {
-            .hamburger { display: block; }
-            .nav-links {
-                position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
-                background: var(--bg-dark); flex-direction: column; justify-content: center;
-                align-items: center; gap: 40px; transform: translateY(-100%);
-                transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1); z-index: 99;
-            }
-            .nav-links.active { transform: translateY(0); }
-            .nav-links a { font-size: 1.5rem; opacity: 1; margin: 0; }
-            
-            .card-grid { grid-template-columns: 1fr; }
-            .cursor-dot, .cursor-outline { display: none; }
+            .service-hero { padding: 140px 0 60px; }
+            .section-padding { padding: 72px 0; }
+            .card-grid { grid-template-columns: 1fr; gap: 22px; }
+            .video-title { font-size: 1.25rem; left: 18px; bottom: 16px; }
         }
     </style>
 </head>
 <body>
-    <div class="cursor-dot" data-cursor-dot></div><div class="cursor-outline" data-cursor-outline></div><div class="spotlight"></div><div class="noise"></div>
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+    <div class="spotlight"></div>
+    <div class="noise"></div>
 
-    <header><div class="container"><nav>
-        <a href="index.html" class="logo"><img src="assets/images/XLORA LOGO NEW.png" alt="Logo"></a>
-        <div class="nav-links"><a href="index.html#services">Back to Home</a><a href="works.html">View Work</a><a href="index.html#contact">Contact</a></div>
-        <div class="hamburger"><i class="fas fa-bars"></i></div>
-    </nav></div></header>
+    <header class="site-header">
+        <div class="container">
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <a href="index.html" class="logo"><img src="assets/images/XLORA LOGO NEW.png" alt="Xlora Ads Logo"></a>
+                <div class="nav-links" id="primary-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-trigger active" data-href="index.html#services" aria-expanded="false" aria-haspopup="true">
+                            Services <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" role="menu">
+                            <a href="index.html#services" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-th-large"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">All Services</span><span class="dropdown-sub">Explore our full toolkit</span></span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="services-branding.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-fingerprint"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Brand Identity</span><span class="dropdown-sub">Logos, guidelines &amp; strategy</span></span>
+                            </a>
+                            <a href="services-advertising.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-bullhorn"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Strategic Advertising</span><span class="dropdown-sub">Print, outdoor &amp; digital ads</span></span>
+                            </a>
+                            <a href="services-video-production.html" class="dropdown-item active" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-video"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Video Production</span><span class="dropdown-sub">Films, reels &amp; shoots</span></span>
+                            </a>
+                            <a href="services-digital-marketing.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-chart-line"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Digital Marketing</span><span class="dropdown-sub">Social, SEO &amp; growth</span></span>
+                            </a>
+                            <a href="services-printing-gifting.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-gift"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Printing &amp; Gifting</span><span class="dropdown-sub">Print collateral &amp; mementos</span></span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="works.html" class="nav-link">Work</a>
+                    <a href="index.html#about" class="nav-link">Agency</a>
+                    <a href="index.html#contact" class="nav-cta">Contact <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <button class="hamburger-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
 
     <section class="service-hero">
         <div class="video-bg"></div>
+        <div class="ambient-orb orb-primary"></div>
         <div class="container reveal-up">
-            <h4 style="color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Production</h4>
+            <div class="page-breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="crumb-sep"><i class="fas fa-chevron-right"></i></span>
+                <a href="index.html#services">Services</a>
+                <span class="crumb-sep"><i class="fas fa-chevron-right"></i></span>
+                <span class="crumb-current">Video Production</span>
+            </div>
+            <h4 style="color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Service 03 &bull; Production</h4>
             <h1 class="display-text">Cinematic <br>Storytelling.</h1>
-            <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 500px; margin-top: 30px;">Video is the most powerful medium on earth. We capture the essence of your brand through high-end cinematography, motion graphics, and editing.</p>
+            <p style="font-size: 1.2rem; color: var(--text-muted); max-width: 520px; margin-top: 30px;">Video is the most powerful medium on earth. We capture the essence of your brand through high-end cinematography, motion graphics, and editing.</p>
         </div>
     </section>
 
     <section class="section-padding container">
-        <h2 class="display-text" style="font-size: 2.5rem;">Capabilities.</h2>
-        <div class="card-grid reveal-up">
-            <div class="video-card">
-                <img src="assets/images/service 1 (1).png" style="width:100%; height:100%; object-fit:cover; opacity:0.7;">
+        <h2 class="display-text reveal-up" style="font-size: 2.5rem;">Capabilities.</h2>
+        <div class="card-grid">
+            <div class="video-card reveal-up delay-100"
+                 data-modal-item
+                 data-cursor-text="PLAY"
+                 data-title="Corporate Films"
+                 data-cat="Video Production &bull; 4K Cinema"
+                 data-img="assets/images/service 1 (1).jpg"
+                 data-desc="End-to-end brand documentaries, founder stories, and corporate films shot on cinema cameras with broadcast-grade audio and color grading."
+                 data-tags="Script &amp; Storyboard, 4K Cinematography, Sound Design"
+                 data-service="Video Production">
+                <img src="assets/images/service 1 (1).jpg" alt="Corporate Films">
                 <div class="play-btn"><i class="fas fa-play" style="color:white;"></i></div>
                 <h3 class="video-title">Corporate Films</h3>
             </div>
-            <div class="video-card">
-                <img src="assets/images/head 1.png" style="width:100%; height:100%; object-fit:cover; opacity:0.7;">
+            <div class="video-card reveal-up delay-200"
+                 data-modal-item
+                 data-cursor-text="PLAY"
+                 data-title="Social Reels"
+                 data-cat="Video Production &bull; Short-Form"
+                 data-img="assets/images/head 1.png"
+                 data-desc="Fast-paced, high-retention vertical reels and kinetic motion edits crafted specifically for Instagram, YouTube Shorts, and paid social campaigns."
+                 data-tags="Vertical 9:16, Motion Graphics, Viral Pacing"
+                 data-service="Video Production">
+                <img src="assets/images/head 1.png" alt="Social Reels">
                 <div class="play-btn"><i class="fas fa-play" style="color:white;"></i></div>
                 <h3 class="video-title">Social Reels</h3>
             </div>
-            <div class="video-card">
-                <!-- Placeholder bg -->
-                <div style="width:100%; height:100%; background:#222;"></div>
+            <div class="video-card reveal-up delay-300"
+                 data-modal-item
+                 data-cursor-text="PLAY"
+                 data-title="Product Shoots"
+                 data-cat="Video Production &bull; Commercial"
+                 data-img="assets/images/work curry.jpg"
+                 data-desc="Studio-lit macro product cinematography and commercial photography that make textures, packaging, and details look irresistible."
+                 data-tags="Studio Lighting, Macro Lens, Color Grading"
+                 data-service="Video Production">
+                <img src="assets/images/work curry.jpg" alt="Product Shoots">
                 <div class="play-btn"><i class="fas fa-play" style="color:white;"></i></div>
                 <h3 class="video-title">Product Shoots</h3>
             </div>
-            <div class="video-card">
-                <div style="width:100%; height:100%; background:#222;"></div>
+            <div class="video-card reveal-up delay-400"
+                 data-modal-item
+                 data-cursor-text="PLAY"
+                 data-title="Event Coverage"
+                 data-cat="Video Production &bull; Live &amp; Aftermovies"
+                 data-img="assets/images/agency.jpeg"
+                 data-desc="Multi-camera event documentation, drone aerials, and high-energy same-week aftermovies for launches, summits, and brand activations."
+                 data-tags="Multi-Cam, Aerial Drone, Highlight Reel"
+                 data-service="Video Production">
+                <img src="assets/images/agency.jpeg" alt="Event Coverage">
                 <div class="play-btn"><i class="fas fa-play" style="color:white;"></i></div>
                 <h3 class="video-title">Event Coverage</h3>
             </div>
         </div>
     </section>
 
-    <footer class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <p style="color: var(--text-muted);">Ready to shoot?</p>
-            <a href="index.html#contact" style="padding: 12px 30px; background: var(--primary); color: white; border-radius: 50px; text-decoration: none; font-weight: 700;">Start Production</a>
+    <!-- Service Switcher -->
+    <section class="service-switcher container reveal-up">
+        <div class="switcher-label">Explore More Services</div>
+        <div class="switcher-grid">
+            <a href="services-advertising.html" class="switcher-card prev">
+                <i class="fas fa-arrow-left"></i>
+                <div>
+                    <span class="dir">Previous Service</span>
+                    <span class="title">Strategic Advertising</span>
+                </div>
+            </a>
+            <a href="works.html" class="switcher-all">View Works</a>
+            <a href="services-digital-marketing.html" class="switcher-card next">
+                <div>
+                    <span class="dir">Next Service</span>
+                    <span class="title">Digital Marketing</span>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </a>
         </div>
-        <div style="border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; font-size: 0.8rem; color: var(--text-muted);">
-            &copy; 2025 Xlora Ads.
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>XLORA ADS<span>.</span></h2>
+                    <p>Mankada, Perinthalmanna<br>Kerala, India</p>
+                    <p style="margin-top: 10px;"><a href="mailto:xloraads@gmail.com" style="color: #fff;">xloraads@gmail.com</a></p>
+                    <div class="social-row">
+                        <a href="https://www.instagram.com/xlora_ads/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/Xloraads" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/company/xlora-ads" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.link/032yev" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">All Services</a></li>
+                        <li><a href="works.html">Selected Works</a></li>
+                        <li><a href="index.html#about">About Agency</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services-branding.html">Brand Identity</a></li>
+                        <li><a href="services-advertising.html">Strategic Advertising</a></li>
+                        <li><a href="services-video-production.html">Video Production</a></li>
+                        <li><a href="services-digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="services-printing-gifting.html">Printing &amp; Gifting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Start a Project</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px;">Ready to roll cameras on your next story?</p>
+                    <a href="index.html?service=Video%20Production#contact" style="display: inline-flex; align-items: center; padding: 12px 24px; background: var(--primary); color: white; border-radius: 100px; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px;">Start Production</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Xlora Ads. All rights reserved.</p>
+                <p>Designed by <a href="index.html" style="color: white; font-weight: 600;">Xlora Ads</a></p>
+            </div>
         </div>
     </footer>
 
-    <script>
-        // Mobile Menu
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        if(hamburger) {
-            hamburger.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                const icon = hamburger.querySelector('i');
-                icon.classList.toggle('fa-bars');
-                icon.classList.toggle('fa-times');
-            });
-        }
-
-        const cursorDot = document.querySelector('[data-cursor-dot]'), cursorOutline = document.querySelector('[data-cursor-outline]');
-        window.addEventListener("mousemove", e => {
-            const x = e.clientX, y = e.clientY;
-            cursorDot.style.left = `${x}px`; cursorDot.style.top = `${y}px`;
-            cursorOutline.animate({ left: `${x}px`, top: `${y}px` }, { duration: 500, fill: "forwards" });
-            document.body.style.setProperty('--x', `${x}px`); document.body.style.setProperty('--y', `${y}px`);
-        });
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
-    </script>
+    <script src="assets/js/site-nav.js"></script>
 </body>
 </html>

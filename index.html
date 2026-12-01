@@ -15,6 +15,7 @@
     
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/site-nav.css">
 
     <style>
         /* -----------------------------------------------------------
@@ -205,61 +206,18 @@
             color: black;
         }
 
-        /* -----------------------------------------------------------
-           HEADER
-        ----------------------------------------------------------- */
-        header {
-            position: fixed;
-            top: 0; width: 100%;
-            padding: 24px 0;
-            z-index: 100;
-            transition: 0.4s;
-            mix-blend-mode: difference; 
-        }
-        
-        header.scrolled { 
-            padding: 16px 0; 
-            background: rgba(0,0,0,0.8); 
-            backdrop-filter: blur(10px); 
-            mix-blend-mode: normal; 
-        }
-
-        /* Mobile menu overrides difference blending */
-        header.menu-open {
-            mix-blend-mode: normal;
-            background: var(--bg-dark);
-            backdrop-filter: none;
-        }
-
-        nav { display: flex; justify-content: space-between; align-items: center; }
-        
-        .logo { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 800; color: white; letter-spacing: 1px; }
-        .logo span { color: var(--primary); }
-        .logo { 
-            display: block;
-        }
-        
-        .logo img {
-            max-height: 50px; /* Adjust height as needed */
-            width: auto;
-        }
-
-        .nav-links { display: flex; gap: 40px; }
-        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; opacity: 0.7; }
-        .nav-links a:hover { opacity: 1; color: var(--primary); }
-
-        .hamburger { display: none; font-size: 1.5rem; cursor: pointer; z-index: 101; color: white; }
+        /* Header & nav layout handled by assets/css/site-nav.css */
 
         /* -----------------------------------------------------------
            HERO
         ----------------------------------------------------------- */
         .hero {
-            min-height: 100vh;
+            min-height: 100dvh;
             display: flex;
             align-items: center;
             position: relative;
             overflow: hidden;
-            padding-top: 80px; /* Offset for header */
+            padding: 110px 0 60px; /* Offset for header */
         }
 
         .hero-bg-glow {
@@ -313,25 +271,33 @@
         /* -----------------------------------------------------------
            MARQUEE (Kinetic Typography)
         ----------------------------------------------------------- */
-        .marquee-section {
-            padding: 40px 0;
-            background: var(--primary);
-            transform: rotate(-2deg) scale(1.05);
+        .marquee-outer {
+            width: 100%;
             overflow: hidden;
-            width: 100vw;
-            max-width: 100%;
+            padding: 24px 0;
             position: relative;
-            left: 50%;
-            right: 50%;
-            margin-left: -50vw;
-            margin-right: -50vw;
+            z-index: 2;
+        }
+
+        .marquee-section {
+            padding: 36px 0;
+            background: var(--primary);
+            transform: rotate(-2deg) scale(1.04);
+            overflow: hidden;
+            width: 104%;
+            margin-left: -2%;
             box-shadow: 0 10px 40px rgba(255, 31, 31, 0.2);
         }
 
         .marquee-content {
             display: flex;
+            width: max-content;
             white-space: nowrap;
-            animation: scroll 20s linear infinite;
+            animation: scroll 22s linear infinite;
+        }
+
+        .marquee-section:hover .marquee-content {
+            animation-play-state: paused;
         }
 
         .marquee-item {
@@ -485,6 +451,56 @@
         .form-input:focus { outline: none; border-color: var(--primary); }
         .form-input::placeholder { color: var(--text-muted); }
 
+        .service-pills {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+
+        .service-pill {
+            padding: 9px 16px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-family: var(--font-display);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            transition: all 0.25s var(--easing);
+        }
+
+        .service-pill:hover,
+        .service-pill.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 31, 31, 0.3);
+        }
+
+        .form-status {
+            margin-top: 18px;
+            font-size: 0.92rem;
+            min-height: 24px;
+            color: #4ade80;
+            opacity: 0;
+            transform: translateY(6px);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .form-status.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .form-status.error {
+            color: #ff6b6b;
+        }
+
         /* -----------------------------------------------------------
            FOOTER
         ----------------------------------------------------------- */
@@ -527,33 +543,24 @@
 
         @media (max-width: 768px) {
             .section-padding { padding: 80px 0; }
-            
-            /* Mobile Navigation */
-            .hamburger { display: block; }
-            .nav-links {
-                position: fixed;
-                top: 0; left: 0; width: 100%; height: 100vh;
-                background: var(--bg-dark);
-                flex-direction: column;
-                justify-content: center;
-                align-items: center;
-                gap: 40px;
-                transform: translateY(-100%);
-                transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-                z-index: 99;
-            }
-            .nav-links.active { transform: translateY(0); }
-            .nav-links a { font-size: 2rem; opacity: 1; }
+            .hero { padding: 100px 0 50px; }
 
             /* Section Adjustments */
-            .contact-wrapper { padding: 50px 20px; border-radius: 20px; }
+            .contact-wrapper { padding: 44px 20px; border-radius: 20px; }
             .footer-top { flex-direction: column; text-align: left; }
             .cursor-dot, .cursor-outline { display: none; } /* Enforce cursor hide on small screens */
             .marquee-item { padding: 0 20px; }
-            .tilt-card { padding: 40px 25px; }
+            .tilt-card { padding: 36px 24px; }
             .hero-actions { flex-direction: column; width: 100%; }
             .hero-actions .btn { width: 100%; }
             .hero-tag { text-align: center; flex: 1 1 40%; }
+        }
+
+        @media (max-width: 480px) {
+            .display-text { letter-spacing: -1px; }
+            .hero-content { gap: 36px; }
+            .work-grid { gap: 24px; }
+            .service-pill { font-size: 0.7rem; padding: 8px 13px; }
         }
     </style>
 </head>
@@ -566,26 +573,90 @@
     <div class="noise"></div>
 
     <!-- Header -->
-    <header>
+    <header class="site-header">
         <div class="container">
-            <nav>
-                <a href="#" class="logo">
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <a href="#hero" class="logo">
                     <img src="assets/images/XLORA LOGO NEW.png" alt="Xlora Ads Logo">
                 </a>
-                <div class="nav-links">
-                    <a href="#services">Services</a>
-                    <a href="#work">Work</a>
-                    <a href="#about">Agency</a>
-                    <a href="#contact">Contact</a>
+                <div class="nav-links" id="primary-nav">
+                    <a href="#hero" class="nav-link active" data-section="hero">Home</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-trigger" data-href="#services" data-section="services" aria-expanded="false" aria-haspopup="true">
+                            Services <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" role="menu">
+                            <a href="#services" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-th-large"></i></span>
+                                <span class="dropdown-text">
+                                    <span class="dropdown-title">All Services</span>
+                                    <span class="dropdown-sub">Explore our full toolkit</span>
+                                </span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="services-branding.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-fingerprint"></i></span>
+                                <span class="dropdown-text">
+                                    <span class="dropdown-title">Brand Identity</span>
+                                    <span class="dropdown-sub">Logos, guidelines &amp; strategy</span>
+                                </span>
+                            </a>
+                            <a href="services-advertising.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-bullhorn"></i></span>
+                                <span class="dropdown-text">
+                                    <span class="dropdown-title">Strategic Advertising</span>
+                                    <span class="dropdown-sub">Print, outdoor &amp; digital ads</span>
+                                </span>
+                            </a>
+                            <a href="services-video-production.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-video"></i></span>
+                                <span class="dropdown-text">
+                                    <span class="dropdown-title">Video Production</span>
+                                    <span class="dropdown-sub">Films, reels &amp; shoots</span>
+                                </span>
+                            </a>
+                            <a href="services-digital-marketing.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-chart-line"></i></span>
+                                <span class="dropdown-text">
+                                    <span class="dropdown-title">Digital Marketing</span>
+                                    <span class="dropdown-sub">Social, SEO &amp; growth</span>
+                                </span>
+                            </a>
+                            <a href="services-printing-gifting.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-gift"></i></span>
+                                <span class="dropdown-text">
+                                    <span class="dropdown-title">Printing &amp; Gifting</span>
+                                    <span class="dropdown-sub">Print collateral &amp; mementos</span>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="works.html" class="nav-link" data-section="work">Work</a>
+                    <a href="#about" class="nav-link" data-section="about">Agency</a>
+                    <a href="#contact" class="nav-cta" data-section="contact">Contact <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="hamburger"><i class="fas fa-bars"></i></div>
+                <button class="hamburger-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </nav>
         </div>
     </header>
 
+    <!-- Desktop Section Rail -->
+    <nav class="section-rail" aria-label="Section Progress">
+        <a href="#hero" class="rail-dot active" data-section="hero"><span class="rail-label">Home</span><span class="rail-pip"></span></a>
+        <a href="#services" class="rail-dot" data-section="services"><span class="rail-label">Services</span><span class="rail-pip"></span></a>
+        <a href="#work" class="rail-dot" data-section="work"><span class="rail-label">Work</span><span class="rail-pip"></span></a>
+        <a href="#about" class="rail-dot" data-section="about"><span class="rail-label">Agency</span><span class="rail-pip"></span></a>
+        <a href="#contact" class="rail-dot" data-section="contact"><span class="rail-label">Contact</span><span class="rail-pip"></span></a>
+    </nav>
+
     <!-- Hero -->
-    <section class="hero">
+    <section class="hero" id="hero">
         <div class="hero-bg-glow"></div>
+        <div class="ambient-orb orb-accent"></div>
         <div class="container">
             <div class="hero-content">
                 <div class="hero-text">
@@ -594,41 +665,46 @@
                     
                     <div class="hero-actions reveal-up delay-200">
                         <a href="#contact" class="btn btn-primary">Start Project</a>
-                        <a href="#work" class="btn btn-outline">View Reel</a>
+                        <a href="works.html" class="btn btn-outline">View Works</a>
                     </div>
                     
                     <div class="hero-tags reveal-up delay-300">
                         <div class="hero-tag">
-                            <h4>100+</h4>
+                            <h4 data-count="100" data-suffix="+">100+</h4>
                             <span>Happy Clients</span>
                         </div>
                         <div class="hero-tag">
-                            <h4>500+</h4>
+                            <h4 data-count="500" data-suffix="+">500+</h4>
                             <span>Projects Delivered</span>
                         </div>
                     </div>
                 </div>
-                <!-- Abstract 3D shape or Image (Replaced with high-quality unsplash placeholder) -->
-                <div class="hero-img reveal-up delay-200">
-                    <img src="assets/images/head 1.png" style="filter: drop-shadow(0 0 40px rgba(75, 94, 241, 0.2)); animation: float 6s ease-in-out infinite;">
+                <!-- Abstract 3D shape or Image -->
+                <div class="hero-img reveal-scale delay-200">
+                    <div data-parallax="0.6">
+                        <img src="assets/images/head 1.png" alt="Xlora Ads Creative Visual" style="filter: drop-shadow(0 0 40px rgba(75, 94, 241, 0.25)); animation: float 6s ease-in-out infinite;">
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- Marquee -->
-    <div class="marquee-section">
-        <div class="marquee-content">
-            <div class="marquee-item"><i class="fas fa-bolt"></i> BRANDING</div>
-            <div class="marquee-item"><i class="fas fa-video"></i> VIDEO PRODUCTION</div>
-            <div class="marquee-item"><i class="fas fa-bullhorn"></i> ADVERTISING</div>
-            <div class="marquee-item"><i class="fas fa-code"></i> WEB DESIGN</div>
-            <div class="marquee-item"><i class="fas fa-bolt"></i> BRANDING</div>
-            <div class="marquee-item"><i class="fas fa-video"></i> VIDEO PRODUCTION</div>
-            <div class="marquee-item"><i class="fas fa-bullhorn"></i> ADVERTISING</div>
-            <!-- Duplicated for seamless loop -->
-            <div class="marquee-item"><i class="fas fa-bolt"></i> BRANDING</div>
-            <div class="marquee-item"><i class="fas fa-video"></i> VIDEO PRODUCTION</div>
+    <div class="marquee-outer">
+        <div class="marquee-section">
+            <div class="marquee-content">
+                <div class="marquee-item"><i class="fas fa-bolt"></i> BRANDING</div>
+                <div class="marquee-item"><i class="fas fa-video"></i> VIDEO PRODUCTION</div>
+                <div class="marquee-item"><i class="fas fa-bullhorn"></i> ADVERTISING</div>
+                <div class="marquee-item"><i class="fas fa-chart-line"></i> DIGITAL MARKETING</div>
+                <div class="marquee-item"><i class="fas fa-gift"></i> PRINT &amp; GIFTING</div>
+                <!-- Duplicated for seamless loop -->
+                <div class="marquee-item"><i class="fas fa-bolt"></i> BRANDING</div>
+                <div class="marquee-item"><i class="fas fa-video"></i> VIDEO PRODUCTION</div>
+                <div class="marquee-item"><i class="fas fa-bullhorn"></i> ADVERTISING</div>
+                <div class="marquee-item"><i class="fas fa-chart-line"></i> DIGITAL MARKETING</div>
+                <div class="marquee-item"><i class="fas fa-gift"></i> PRINT &amp; GIFTING</div>
+            </div>
         </div>
     </div>
 
@@ -697,18 +773,34 @@
             </div>
 
             <div class="work-grid">
-                <div class="work-item reveal-up">
-                    <img src="assets/images/work curry.jpg" alt="Project 1" class="work-img">
+                <div class="work-item reveal-up"
+                     data-modal-item
+                     data-cursor-text="VIEW"
+                     data-title="Walkers"
+                     data-cat="Digital Marketing"
+                     data-img="assets/images/work curry.jpg"
+                     data-desc="Full-funnel social media storytelling, campaign creatives, and targeted digital growth built to elevate Walkers' brand awareness and engagement."
+                     data-tags="Social Media, Campaign Creative, Performance Ads"
+                     data-service="Digital Marketing">
+                    <img src="assets/images/work curry.jpg" alt="Walkers Digital Marketing Project" class="work-img">
                     <div class="work-overlay">
                         <h3>Walkers</h3>
                         <span>Digital Marketing</span>
                     </div>
                 </div>
-                <div class="work-item reveal-up delay-100">
-                    <img src="assets/images/work star.heic" alt="Project 2" class="work-img">
+                <div class="work-item reveal-up delay-100"
+                     data-modal-item
+                     data-cursor-text="VIEW"
+                     data-title="Star World"
+                     data-cat="Branding &amp; Identity"
+                     data-img="assets/images/work star.heic"
+                     data-desc="Complete visual identity system for Star World — from bold logomark construction to cohesive brand guidelines and retail-ready collateral."
+                     data-tags="Logo Design, Visual Identity, Brand Guidelines"
+                     data-service="Branding">
+                    <img src="assets/images/work star.heic" alt="Star World Branding Project" class="work-img">
                     <div class="work-overlay">
                         <h3>Star World</h3>
-                        <span>Branding & Identity</span>
+                        <span>Branding &amp; Identity</span>
                     </div>
                 </div>
             </div>
@@ -749,7 +841,15 @@
                 <h2 class="display-text" style="font-size: 2.5rem; margin-bottom: 20px;">Ready to Evolve?</h2>
                 <p style="color: var(--text-muted); max-width: 500px; margin: 0 auto;">Let's build something extraordinary together. Reach out for inquiries or collaborations.</p>
                 
-                <form class="contact-form" action="https://formspree.io/f/xvgqknda" method="POST">
+                <form class="contact-form" id="contact-form" action="https://formspree.io/f/xvgqknda" method="POST">
+                    <input type="hidden" name="service" id="selected-service" value="Branding">
+                    <div class="service-pills" role="group" aria-label="Select service interest">
+                        <button type="button" class="service-pill active" data-service-pill="Branding">Branding</button>
+                        <button type="button" class="service-pill" data-service-pill="Advertising">Advertising</button>
+                        <button type="button" class="service-pill" data-service-pill="Video Production">Video Prod.</button>
+                        <button type="button" class="service-pill" data-service-pill="Digital Marketing">Marketing</button>
+                        <button type="button" class="service-pill" data-service-pill="Printing &amp; Gifting">Print &amp; Gift</button>
+                    </div>
                     <div class="input-group">
                         <input type="text" name="name" class="form-input" placeholder="Your Name" required>
                     </div>
@@ -759,160 +859,125 @@
                     <div class="input-group">
                         <input type="text" name="message" class="form-input" placeholder="Project Details" required>
                     </div>
-                    <button type="submit" class="btn btn-primary" style="margin-top: 30px; width: 100%; justify-content: center;">Send Message</button>
+                    <button type="submit" class="btn btn-primary" id="contact-submit" style="margin-top: 30px; width: 100%; justify-content: center;">Send Message</button>
+                    <div class="form-status" id="form-status" aria-live="polite"></div>
                 </form>
             </div>
         </div>
     </section>
 
     <!-- Footer -->
-    <footer>
+    <footer class="site-footer">
         <div class="container">
-            <div class="footer-top">
+            <div class="footer-grid">
                 <div class="footer-brand">
                     <h2>XLORA ADS<span>.</span></h2>
-                    <p style="color: var(--text-muted); max-width: 300px; line-height: 1.8;">Mankada, Perinthalmanna<br>Kerala, India</p>
-                    <p style="color: var(--text-muted); margin-top: 10px;">xloraads@gmail.com</p>
+                    <p>Mankada, Perinthalmanna<br>Kerala, India</p>
+                    <p style="margin-top: 10px;"><a href="mailto:xloraads@gmail.com" style="color: #fff;">xloraads@gmail.com</a></p>
+                    <div class="social-row">
+                        <a href="https://www.instagram.com/xlora_ads/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/Xloraads" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/company/xlora-ads" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.link/032yev" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
                 </div>
-                <div class="social-row">
-                    <a href="https://www.instagram.com/xlora_ads/" target="_blank"><i class="fab fa-instagram"></i></a>
-                    <a href="https://x.com/Xloraads" target="_blank"><i class="fab fa-twitter"></i></a>
-                    <a href="https://www.linkedin.com/company/xlora-ads" target="_blank"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="https://wa.link/032yev" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero">Home</a></li>
+                        <li><a href="#services">All Services</a></li>
+                        <li><a href="works.html">Selected Works</a></li>
+                        <li><a href="#about">About Agency</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services-branding.html">Brand Identity</a></li>
+                        <li><a href="services-advertising.html">Strategic Advertising</a></li>
+                        <li><a href="services-video-production.html">Video Production</a></li>
+                        <li><a href="services-digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="services-printing-gifting.html">Printing &amp; Gifting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Start a Project</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px;">Ready to elevate your brand identity and digital presence?</p>
+                    <a href="#contact" class="btn btn-primary" style="padding: 12px 24px; font-size: 0.78rem;">Let's Talk</a>
                 </div>
             </div>
-            <div style="border-top: 1px solid var(--border); padding-top: 30px; display: flex; justify-content: space-between; color: var(--text-muted); font-size: 0.8rem; flex-wrap: wrap; gap: 10px;">
-                <p>&copy; 2026 Xlora Ads.</p>
-                <p>Designed by <a href="#" style="color: white; font-weight: 600;">Xlora.com</a></p>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Xlora Ads. All rights reserved.</p>
+                <p>Designed by <a href="#hero" style="color: white; font-weight: 600;">Xlora Ads</a></p>
             </div>
         </div>
     </footer>
 
-    <!-- Logic -->
+    <!-- Unified Navigation & Animation Logic -->
+    <script src="assets/js/site-nav.js"></script>
     <script>
-        // 1. Mobile Menu Logic & Scroll Lock
-        const header = document.querySelector('header');
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-        const navItems = document.querySelectorAll('.nav-links a');
+        // Interactive Service Pills & Formspree AJAX Submit
+        (() => {
+            const pills = document.querySelectorAll('.service-pill');
+            const hiddenService = document.getElementById('selected-service');
+            const contactForm = document.getElementById('contact-form');
+            const formStatus = document.getElementById('form-status');
+            const submitBtn = document.getElementById('contact-submit');
 
-        function toggleMenu() {
-            navLinks.classList.toggle('active');
-            header.classList.toggle('menu-open');
-            document.body.classList.toggle('menu-open-lock'); // Lock scrolling
-            
-            const icon = hamburger.querySelector('i');
-            if (navLinks.classList.contains('active')) {
-                icon.classList.remove('fa-bars');
-                icon.classList.add('fa-times');
-            } else {
-                icon.classList.remove('fa-times');
-                icon.classList.add('fa-bars');
-            }
-        }
-
-        if (hamburger) {
-            hamburger.addEventListener('click', toggleMenu);
-        }
-
-        // Close menu when link is clicked
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                if(navLinks.classList.contains('active')) {
-                    toggleMenu();
-                }
-            });
-        });
-
-        // 2. Custom Cursor Logic (Only active on non-touch devices)
-        const cursorDot = document.querySelector('[data-cursor-dot]');
-        const cursorOutline = document.querySelector('[data-cursor-outline]');
-        
-        // Check if device supports hover
-        const isTouchDevice = (('ontouchstart' in window) || (navigator.maxTouchPoints > 0) || (navigator.msMaxTouchPoints > 0));
-
-        if(!isTouchDevice) {
-            window.addEventListener("mousemove", function(e) {
-                const posX = e.clientX;
-                const posY = e.clientY;
-
-                // Animate Dot
-                cursorDot.style.left = `${posX}px`;
-                cursorDot.style.top = `${posY}px`;
-
-                // Animate Outline with delay for fluid feel
-                cursorOutline.animate({
-                    left: `${posX}px`,
-                    top: `${posY}px`
-                }, { duration: 500, fill: "forwards" });
-
-                // Spotlight effect update CSS vars
-                document.body.style.setProperty('--x', `${posX}px`);
-                document.body.style.setProperty('--y', `${posY}px`);
-            });
-        }
-
-        // 3. 3D Tilt Effect for Cards (Disabled on small touch screens for performance)
-        const cards = document.querySelectorAll('.tilt-card');
-        
-        if(!isTouchDevice) {
-            cards.forEach(card => {
-                card.addEventListener('mousemove', (e) => {
-                    const rect = card.getBoundingClientRect();
-                    const x = e.clientX - rect.left;
-                    const y = e.clientY - rect.top;
-                    
-                    const centerX = rect.width / 2;
-                    const centerY = rect.height / 2;
-                    
-                    const rotateX = ((y - centerY) / centerY) * -10; 
-                    const rotateY = ((x - centerX) / centerX) * 10;
-
-                    card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)`;
+            const selectService = (name) => {
+                if (!name) return;
+                pills.forEach(p => {
+                    const match = p.getAttribute('data-service-pill').toLowerCase() === name.toLowerCase();
+                    p.classList.toggle('active', match);
+                    if (match && hiddenService) hiddenService.value = p.getAttribute('data-service-pill');
                 });
+            };
 
-                card.addEventListener('mouseleave', () => {
-                    card.style.transform = `perspective(1000px) rotateX(0) rotateY(0) scale3d(1, 1, 1)`;
+            pills.forEach(pill => {
+                pill.addEventListener('click', () => {
+                    selectService(pill.getAttribute('data-service-pill'));
                 });
             });
-        }
 
-        // 4. Scroll Reveal
-        const revealElements = document.querySelectorAll('.reveal-up');
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: "0px 0px -50px 0px"
-        };
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if(entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                    // Optional: Stop observing once revealed
-                    // observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
+            // Pre-select from ?service=... query param when arriving from service/work pages
+            const params = new URLSearchParams(window.location.search);
+            const preselected = params.get('service');
+            if (preselected) selectService(preselected);
 
-        revealElements.forEach(el => observer.observe(el));
+            if (contactForm && formStatus && submitBtn) {
+                contactForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const originalText = submitBtn.innerHTML;
+                    submitBtn.disabled = true;
+                    submitBtn.innerHTML = '<i class="fas fa-circle-notch fa-spin" style="margin-right:8px;"></i> Sending...';
+                    formStatus.className = 'form-status';
+                    formStatus.textContent = '';
 
-        // 5. Header Scroll State
-        window.addEventListener('scroll', () => {
-            if(!navLinks.classList.contains('active')) {
-                header.classList.toggle('scrolled', window.scrollY > 50);
+                    try {
+                        const res = await fetch(contactForm.action, {
+                            method: 'POST',
+                            body: new FormData(contactForm),
+                            headers: { 'Accept': 'application/json' }
+                        });
+                        if (res.ok) {
+                            formStatus.textContent = 'Thank you! Your project inquiry has been sent.';
+                            formStatus.classList.add('visible');
+                            contactForm.reset();
+                            selectService('Branding');
+                        } else {
+                            throw new Error('Submission failed');
+                        }
+                    } catch {
+                        formStatus.textContent = 'Could not send right now. Please email xloraads@gmail.com or reach us on WhatsApp.';
+                        formStatus.classList.add('visible', 'error');
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.innerHTML = originalText;
+                    }
+                });
             }
-        });
-
-        // 6. Inject Hero Float Animation keyframes dynamically
-        const styleSheet = document.createElement("style");
-        styleSheet.innerText = `
-            @keyframes float {
-                0% { transform: translateY(0px); }
-                50% { transform: translateY(-20px); }
-                100% { transform: translateY(0px); }
-            }
-        `;
-        document.head.appendChild(styleSheet);
+        })();
     </script>
 </body>
 </html>

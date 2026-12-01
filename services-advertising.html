@@ -9,108 +9,240 @@
     <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="icon" href="assets/images/favicon.ico" type="image/gif" />
+    <link rel="stylesheet" href="assets/css/site-nav.css">
     <style>
         /* Inherit styles from Branding/Index */
-        :root { --bg-dark: #030305; --primary: #ff1f1f; --text-main: #ffffff; --text-muted: #888899; --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --border: rgba(255, 255, 255, 0.08); --easing: cubic-bezier(0.23, 1, 0.32, 1); }
-        * { margin: 0; padding: 0; box-sizing: border-box; cursor: none; }
+        :root { --bg-dark: #030305; --primary: #ff1f1f; --accent: #4b5ef1; --text-main: #ffffff; --text-muted: #888899; --font-display: 'Syne', sans-serif; --font-body: 'Inter', sans-serif; --border: rgba(255, 255, 255, 0.08); --easing: cubic-bezier(0.23, 1, 0.32, 1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
         body { background-color: var(--bg-dark); color: var(--text-main); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; }
-        
-        /* UI Elements */
-        .cursor-dot, .cursor-outline { position: fixed; top: 0; left: 0; transform: translate(-50%, -50%); border-radius: 50%; z-index: 9999; pointer-events: none; }
-        .cursor-dot { width: 8px; height: 8px; background-color: var(--primary); }
-        .cursor-outline { width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, 0.5); transition: width 0.2s, height 0.2s; }
-        body:hover .cursor-outline { opacity: 1; }
+        a { color: inherit; text-decoration: none; }
+
         .spotlight { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; background: radial-gradient(600px circle at var(--x, 50%) var(--y, 50%), rgba(29, 29, 35, 0.4), transparent 40%); z-index: 1; }
         .noise { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 9998; opacity: 0.05; background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAA5OTkAAABMTExERERmZmYzMzMzMzM2dOTMAAAAB3RSTlMABVDV7uPj6d1tFgAAABRJREFUeF5jYBgFoyEwGgKjITCaAAAEOAABK4QYgAAAAABJRU5ErkJggg=='); }
 
         .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 2; }
-        .section-padding { padding: 120px 0; }
-        .display-text { font-family: var(--font-display); font-size: clamp(3rem, 6vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -2px; }
-        
-        header { position: fixed; top: 0; width: 100%; padding: 24px 0; z-index: 100; mix-blend-mode: difference; }
-        nav { display: flex; justify-content: space-between; align-items: center; }
-        .logo img { max-height: 50px; width: auto; }
-        .nav-links a { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; color: #fff; opacity: 0.7; text-decoration: none; margin-left: 30px; }
-        .nav-links a:hover { opacity: 1; color: var(--primary); }
-        footer { border-top: 1px solid var(--border); padding: 80px 0 30px; margin-top: 100px; }
+        .section-padding { padding: 100px 0; }
+        .display-text { font-family: var(--font-display); font-size: clamp(2.6rem, 6vw, 5rem); font-weight: 800; line-height: 1; letter-spacing: -2px; }
 
-        .service-hero { padding: 180px 0 100px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+        .service-hero { padding: 165px 0 90px; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; position: relative; overflow: hidden; }
         .hero-desc { font-size: 1.2rem; color: var(--text-muted); margin-top: 30px; max-width: 500px; }
-        
-        .grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 60px; }
-        .feature-card { padding: 40px; background: rgba(255,255,255,0.03); border-left: 2px solid var(--primary); transition: 0.3s; }
-        .feature-card:hover { background: rgba(255,255,255,0.06); }
+
+        .ad-visual-box {
+            width: 100%;
+            height: 320px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255,31,31,0.85), rgba(75,94,241,0.35), #07070c);
+            background-size: 200% 200%;
+            animation: borderShimmer 8s ease infinite;
+            border: 1px solid rgba(255,255,255,0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(255, 31, 31, 0.16);
+        }
+        .ad-visual-box i {
+            font-size: 3.5rem;
+            color: #ffffff;
+            animation: float 5s ease-in-out infinite;
+        }
+        .ad-visual-box span {
+            font-family: var(--font-display);
+            font-size: 0.85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .grid-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 28px; margin-top: 60px; }
+        .feature-card { padding: 40px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: 16px; transition: transform 0.35s var(--easing), background 0.35s ease, border-color 0.35s ease; }
+        .feature-card:hover { background: rgba(255,255,255,0.06); transform: translateY(-6px); border-color: var(--primary); }
         .feature-card h3 { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 15px; }
-        
-        .reveal-up { opacity: 0; transform: translateY(30px); transition: all 0.8s var(--easing); }
-        .reveal-up.active { opacity: 1; transform: translateY(0); }
-        @media (max-width: 768px) { .service-hero { grid-template-columns: 1fr; } .nav-links { display: none; } }
+
+        @media (max-width: 992px) {
+            .service-hero { grid-template-columns: 1fr; padding: 140px 0 60px; gap: 40px; }
+        }
+
+        @media (max-width: 768px) {
+            .section-padding { padding: 72px 0; }
+            .ad-visual-box { height: 240px; }
+            .feature-card { padding: 28px 24px; }
+        }
     </style>
 </head>
 <body>
-    <div class="cursor-dot" data-cursor-dot></div><div class="cursor-outline" data-cursor-outline></div><div class="spotlight"></div><div class="noise"></div>
+    <div class="cursor-dot" data-cursor-dot></div>
+    <div class="cursor-outline" data-cursor-outline></div>
+    <div class="spotlight"></div>
+    <div class="noise"></div>
 
-    <header><div class="container"><nav>
-        <a href="index.html" class="logo"><img src="assets/images/XLORA LOGO NEW.png" alt="Logo"></a>
-        <div class="nav-links"><a href="index.html#services">Back to Home</a><a href="works.html">View Work</a><a href="index.html#contact">Contact</a></div>
-    </nav></div></header>
+    <header class="site-header">
+        <div class="container">
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <a href="index.html" class="logo"><img src="assets/images/XLORA LOGO NEW.png" alt="Xlora Ads Logo"></a>
+                <div class="nav-links" id="primary-nav">
+                    <a href="index.html" class="nav-link">Home</a>
+                    <div class="nav-dropdown">
+                        <button type="button" class="nav-dropdown-trigger active" data-href="index.html#services" aria-expanded="false" aria-haspopup="true">
+                            Services <i class="fas fa-chevron-down"></i>
+                        </button>
+                        <div class="dropdown-menu" role="menu">
+                            <a href="index.html#services" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-th-large"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">All Services</span><span class="dropdown-sub">Explore our full toolkit</span></span>
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a href="services-branding.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-fingerprint"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Brand Identity</span><span class="dropdown-sub">Logos, guidelines &amp; strategy</span></span>
+                            </a>
+                            <a href="services-advertising.html" class="dropdown-item active" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-bullhorn"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Strategic Advertising</span><span class="dropdown-sub">Print, outdoor &amp; digital ads</span></span>
+                            </a>
+                            <a href="services-video-production.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-video"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Video Production</span><span class="dropdown-sub">Films, reels &amp; shoots</span></span>
+                            </a>
+                            <a href="services-digital-marketing.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-chart-line"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Digital Marketing</span><span class="dropdown-sub">Social, SEO &amp; growth</span></span>
+                            </a>
+                            <a href="services-printing-gifting.html" class="dropdown-item" role="menuitem">
+                                <span class="dropdown-icon"><i class="fas fa-gift"></i></span>
+                                <span class="dropdown-text"><span class="dropdown-title">Printing &amp; Gifting</span><span class="dropdown-sub">Print collateral &amp; mementos</span></span>
+                            </a>
+                        </div>
+                    </div>
+                    <a href="works.html" class="nav-link">Work</a>
+                    <a href="index.html#about" class="nav-link">Agency</a>
+                    <a href="index.html#contact" class="nav-cta">Contact <i class="fas fa-arrow-right"></i></a>
+                </div>
+                <button class="hamburger-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-nav">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
 
     <section class="service-hero container">
+        <div class="ambient-orb orb-primary"></div>
+        <div class="ambient-orb orb-accent"></div>
         <div class="reveal-up">
-            <h4 style="color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Service</h4>
+            <div class="page-breadcrumb">
+                <a href="index.html">Home</a>
+                <span class="crumb-sep"><i class="fas fa-chevron-right"></i></span>
+                <a href="index.html#services">Services</a>
+                <span class="crumb-sep"><i class="fas fa-chevron-right"></i></span>
+                <span class="crumb-current">Strategic Advertising</span>
+            </div>
+            <h4 style="color: var(--primary); text-transform: uppercase; letter-spacing: 2px; margin-bottom: 10px;">Service 02</h4>
             <h1 class="display-text">Strategic <br>Advertising.</h1>
             <p class="hero-desc">We create campaigns that stop the scroll and turn heads on the street. From digital banners to billboards, we ensure your message cuts through the noise.</p>
         </div>
-        <div class="reveal-up" style="transition-delay: 0.2s;">
-            <!-- Placeholder for abstract ad visual -->
-            <div style="width: 100%; height: 300px; background: linear-gradient(45deg, #ff1f1f, #030305); border-radius: 20px; opacity: 0.8;"></div>
+        <div class="reveal-scale delay-200">
+            <div class="ad-visual-box" data-parallax="0.5">
+                <i class="fas fa-bullhorn"></i>
+                <span>High-Impact Campaigns</span>
+            </div>
         </div>
     </section>
 
     <section class="section-padding container">
-        <h2 class="display-text" style="font-size: 3rem;">Campaign Types.</h2>
-        <div class="grid-features reveal-up">
-            <div class="feature-card">
+        <h2 class="display-text reveal-up" style="font-size: 3rem;">Campaign Types.</h2>
+        <div class="grid-features">
+            <div class="feature-card reveal-up delay-100">
                 <h3>Print Media</h3>
                 <p style="color: var(--text-muted);">High-impact visuals for magazines, newspapers, and brochures. Tangible assets that leave a lasting impression.</p>
             </div>
-            <div class="feature-card">
+            <div class="feature-card reveal-up delay-200">
                 <h3>Outdoor (OOH)</h3>
                 <p style="color: var(--text-muted);">Billboards, posters, and banners designed for maximum visibility in public spaces.</p>
             </div>
-            <div class="feature-card">
+            <div class="feature-card reveal-up delay-300">
                 <h3>Digital Ads</h3>
                 <p style="color: var(--text-muted);">Social media creatives, web banners, and display ads optimized for high click-through rates.</p>
             </div>
-            <div class="feature-card">
+            <div class="feature-card reveal-up delay-400">
                 <h3>Direct Mail</h3>
                 <p style="color: var(--text-muted);">Personalized promotional materials sent directly to your customers' hands.</p>
             </div>
         </div>
     </section>
 
-    <footer class="container">
-        <div style="display: flex; justify-content: space-between; align-items: center;">
-            <p style="color: var(--text-muted);">Ready to launch a campaign?</p>
-            <a href="index.html#contact" style="padding: 12px 30px; background: var(--primary); color: white; border-radius: 50px; text-decoration: none; font-weight: 700;">Start Advertising</a>
+    <!-- Service Switcher -->
+    <section class="service-switcher container reveal-up">
+        <div class="switcher-label">Explore More Services</div>
+        <div class="switcher-grid">
+            <a href="services-branding.html" class="switcher-card prev">
+                <i class="fas fa-arrow-left"></i>
+                <div>
+                    <span class="dir">Previous Service</span>
+                    <span class="title">Brand Identity</span>
+                </div>
+            </a>
+            <a href="works.html" class="switcher-all">View Works</a>
+            <a href="services-video-production.html" class="switcher-card next">
+                <div>
+                    <span class="dir">Next Service</span>
+                    <span class="title">Video Production</span>
+                </div>
+                <i class="fas fa-arrow-right"></i>
+            </a>
         </div>
-        <div style="border-top: 1px solid var(--border); margin-top: 40px; padding-top: 20px; font-size: 0.8rem; color: var(--text-muted);">
-            &copy; 2025 Xlora Ads.
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h2>XLORA ADS<span>.</span></h2>
+                    <p>Mankada, Perinthalmanna<br>Kerala, India</p>
+                    <p style="margin-top: 10px;"><a href="mailto:xloraads@gmail.com" style="color: #fff;">xloraads@gmail.com</a></p>
+                    <div class="social-row">
+                        <a href="https://www.instagram.com/xlora_ads/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="https://x.com/Xloraads" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                        <a href="https://www.linkedin.com/company/xlora-ads" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="https://wa.link/032yev" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigation</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="index.html#services">All Services</a></li>
+                        <li><a href="works.html">Selected Works</a></li>
+                        <li><a href="index.html#about">About Agency</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Services</h4>
+                    <ul class="footer-links">
+                        <li><a href="services-branding.html">Brand Identity</a></li>
+                        <li><a href="services-advertising.html">Strategic Advertising</a></li>
+                        <li><a href="services-video-production.html">Video Production</a></li>
+                        <li><a href="services-digital-marketing.html">Digital Marketing</a></li>
+                        <li><a href="services-printing-gifting.html">Printing &amp; Gifting</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Start a Project</h4>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; line-height: 1.7; margin-bottom: 16px;">Ready to launch a standout campaign?</p>
+                    <a href="index.html?service=Advertising#contact" style="display: inline-flex; align-items: center; padding: 12px 24px; background: var(--primary); color: white; border-radius: 100px; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px;">Start Advertising</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Xlora Ads. All rights reserved.</p>
+                <p>Designed by <a href="index.html" style="color: white; font-weight: 600;">Xlora Ads</a></p>
+            </div>
         </div>
     </footer>
 
-    <script>
-        const cursorDot = document.querySelector('[data-cursor-dot]'), cursorOutline = document.querySelector('[data-cursor-outline]');
-        window.addEventListener("mousemove", e => {
-            const x = e.clientX, y = e.clientY;
-            cursorDot.style.left = `${x}px`; cursorDot.style.top = `${y}px`;
-            cursorOutline.animate({ left: `${x}px`, top: `${y}px` }, { duration: 500, fill: "forwards" });
-            document.body.style.setProperty('--x', `${x}px`); document.body.style.setProperty('--y', `${y}px`);
-        });
-        const observer = new IntersectionObserver(entries => {
-            entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); });
-        }, { threshold: 0.1 });
-        document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
-    </script>
+    <script src="assets/js/site-nav.js"></script>
 </body>
 </html>
